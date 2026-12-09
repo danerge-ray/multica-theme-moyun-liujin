@@ -1,0 +1,202 @@
+/* ============================================================
+   墨韵鎏金 · Moyun Liujin (渐变反转 + 全文字覆盖)
+   ============================================================ */
+
+/* ---------- 深色：墨黑金墨 ---------- */
+.theme-dark {
+  color-scheme: dark;
+  --background: #0a0908;
+  --foreground: #f0e9da;
+  --card: #14120f;
+  --card-foreground: #f0e9da;
+  --popover: #14120f;
+  --popover-foreground: #f0e9da;
+  --muted: #1b1815;
+  --muted-foreground: #a39b8c;
+  --secondary: #1b1815;
+  --secondary-foreground: #f0e9da;
+  --accent: #26211c;
+  --accent-foreground: #f0e9da;
+  --primary: #d4af37;
+  --primary-foreground: #1a1206;
+  --border: rgba(212, 175, 55, 0.25); 
+  --input: rgba(212, 175, 55, 0.4);
+  --ring: #d4af37;
+  --sidebar: #14120f;
+  --sidebar-foreground: #f0e9da;
+  --sidebar-accent: rgba(212, 175, 55, 0.15);
+  --sidebar-accent-foreground: #f0e9da;
+  --page-canvas: #0a0908;
+  --page-border-color: rgba(212, 175, 55, 0.2);
+  --surface-border: rgba(212, 175, 55, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.62);
+  --link-color: #d4af37;
+  --blockquote-style: italic;
+  --checklist-done-color: #726b5f;
+  --code-block-background: #0f0e0c;
+  --code-block-foreground: #f7e7b0;
+  --code-block-border: rgba(212, 175, 55, 0.25);
+}
+
+/* ---------- 浅色：白纸沉金 ---------- */
+.theme-light {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #2b2418;
+  --card: #ffffff;
+  --card-foreground: #2b2418;
+  --popover: #ffffff;
+  --popover-foreground: #2b2418;
+  --muted: #f8f6f0;
+  --muted-foreground: #6f6352;
+  --secondary: #f8f6f0;
+  --secondary-foreground: #2b2418;
+  --accent: #f2efe6;
+  --accent-foreground: #2b2418;
+  --primary: #8a6118;
+  --primary-foreground: #ffffff;
+  --border: rgba(138, 97, 24, 0.25);
+  --input: rgba(138, 97, 24, 0.4);
+  --ring: #8a6118;
+  --sidebar: #f8f6f0;
+  --sidebar-foreground: #2b2418;
+  --sidebar-accent: rgba(138, 97, 24, 0.1);
+  --sidebar-accent-foreground: #2b2418;
+  --page-canvas: #ffffff;
+  --page-border-color: rgba(138, 97, 24, 0.2);
+  --surface-border: rgba(138, 97, 24, 0.25);
+  --shadow-sm: 0 2px 6px rgba(73, 52, 20, 0.08);
+  --shadow-md: 0 10px 26px rgba(73, 52, 20, 0.12);
+  --shadow-lg: 0 22px 55px rgba(73, 52, 20, 0.16);
+  --link-color: #8a6118;
+  --blockquote-style: italic;
+  --checklist-done-color: #9a8b74;
+  --code-block-background: #f8f6f0;
+  --code-block-foreground: #4d330d;
+  --code-block-border: rgba(138, 97, 24, 0.25);
+}
+
+/* ============================================================
+   渐变金墨：全覆盖 & 自适应拉伸
+   ============================================================ */
+
+/* 页面画布微光 */
+[data-mc="page"] {
+  background-image: radial-gradient(ellipse at 30% 0%, rgba(212, 175, 55, 0.05), transparent 60%),
+                    radial-gradient(ellipse at 85% 100%, rgba(212, 175, 55, 0.04), transparent 55%);
+}
+.theme-light [data-mc="page"] {
+  background-image: radial-gradient(ellipse at 25% 0%, rgba(138, 97, 24, 0.03), transparent 60%),
+                    radial-gradient(ellipse at 90% 100%, rgba(138, 97, 24, 0.02), transparent 55%);
+}
+
+/* 深色模式：标题与加粗文字渐变（反转色标，确保两头是亮金） */
+.theme-dark [data-mc="content"] h1,
+.theme-dark [data-mc="content"] h2,
+.theme-dark [data-mc="content"] h3,
+.theme-dark [data-mc="content"] h4,
+.theme-dark [data-mc="content"] h5,
+.theme-dark [data-mc="content"] h6,
+.theme-dark [data-mc="content"] strong {
+  background: linear-gradient(115deg, #f9edc0 0%, #b8862b 40%, #8a6118 70%, #f9edc0 100%);
+  background-size: 100% 100%; /* 关键：强制渐变铺满整个文字宽度 */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block; /* 确保短文字也能正确渲染背景 */
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+/* 浅色模式：标题与加粗文字渐变（深沉的沉金） */
+.theme-light [data-mc="content"] h1,
+.theme-light [data-mc="content"] h2,
+.theme-light [data-mc="content"] h3,
+.theme-light [data-mc="content"] h4,
+.theme-light [data-mc="content"] h5,
+.theme-light [data-mc="content"] h6,
+.theme-light [data-mc="content"] strong {
+  background: linear-gradient(115deg, #b8862b 0%, #8a6118 40%, #5f3f0e 70%, #b8862b 100%);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+/* 行内代码：渐变金 + 金色边框 */
+.theme-dark [data-mc="content"] code:not(pre code) {
+  background: linear-gradient(115deg, rgba(249, 237, 192, 0.15), rgba(138, 97, 24, 0.15));
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #f9edc0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.theme-light [data-mc="content"] code:not(pre code) {
+  background: linear-gradient(115deg, rgba(184, 134, 43, 0.1), rgba(95, 63, 14, 0.1));
+  border: 1px solid rgba(138, 97, 24, 0.3);
+  color: #5f3f0e;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* 引用块 */
+[data-mc="content"] blockquote {
+  border-left: 3px solid #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  color: #e8c86a;
+}
+.theme-light [data-mc="content"] blockquote {
+  border-left-color: #8a6118;
+  background: rgba(138, 97, 24, 0.06);
+  color: #6e4b14;
+}
+
+/* 列表符号金化 */
+.theme-dark [data-mc="content"] li::marker { color: #d4af37; }
+.theme-light [data-mc="content"] li::marker { color: #8a6118; }
+
+/* 导航激活项 */
+[data-mc="nav-item"][data-active="true"] {
+  position: relative;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), transparent);
+}
+[data-mc="nav-item"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 15%; bottom: 15%; width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #d4af37;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.6);
+}
+.theme-light [data-mc="nav-item"][data-active="true"] {
+  background: linear-gradient(90deg, rgba(138, 97, 24, 0.1), transparent);
+}
+.theme-light [data-mc="nav-item"][data-active="true"]::before {
+  background: #8a6118;
+  box-shadow: 0 0 12px rgba(138, 97, 24, 0.4);
+}
+
+/* 按钮 */
+[data-mc="button"][data-variant="primary"] {
+  background: linear-gradient(135deg, #d4af37, #8a6118);
+  color: #1a1206;
+  border: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+.theme-light [data-mc="button"][data-variant="primary"] {
+  background: linear-gradient(135deg, #8a6118, #5f3f0e);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
