@@ -29,14 +29,10 @@
   --page-canvas: #0a0908;
   --page-border-color: rgba(212, 175, 55, 0.2);
   --surface-border: rgba(212, 175, 55, 0.25);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.62);
   --link-color: #d4af37;
   --blockquote-style: italic;
   --checklist-done-color: #726b5f;
   --code-block-background: #0f0e0c;
-  --code-block-foreground: #f7e7b0;
   --code-block-border: rgba(212, 175, 55, 0.25);
 }
 
@@ -67,14 +63,10 @@
   --page-canvas: #ffffff;
   --page-border-color: rgba(138, 97, 24, 0.2);
   --surface-border: rgba(138, 97, 24, 0.25);
-  --shadow-sm: 0 2px 6px rgba(73, 52, 20, 0.08);
-  --shadow-md: 0 10px 26px rgba(73, 52, 20, 0.12);
-  --shadow-lg: 0 22px 55px rgba(73, 52, 20, 0.16);
   --link-color: #8a6118;
   --blockquote-style: italic;
   --checklist-done-color: #9a8b74;
   --code-block-background: #f8f6f0;
-  --code-block-foreground: #4d330d;
   --code-block-border: rgba(138, 97, 24, 0.25);
 }
 
